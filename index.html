@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dukungan - Nama Kamu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:Arial,sans-serif;color:#111}.wrap{max-width:570px;margin:auto;padding:35px 18px}
+.profile{text-align:center}.avatar{width:105px;height:105px;border-radius:50%;object-fit:cover;background:#ddd}.name{font-size:27px;font-weight:700;margin:12px 0 4px}.bio{font-size:13px;color:#666}
+.card{margin-top:25px;background:#f3f7f7;border:1px solid #999;border-radius:6px;box-shadow:7px 7px #222;overflow:hidden}.tab{display:inline-block;background:#e9aa22;padding:10px 15px;font-weight:700;border-right:1px solid #222}.body{padding:0 11px 18px}
+label{display:block;font-size:13px;margin:14px 0 5px}input,textarea{width:100%;border:0;border-bottom:1px solid #999;background:transparent;padding:9px 0;outline:0}textarea{min-height:65px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.grid button,.media button,.pay button{border:1px solid #222;border-radius:4px;padding:10px 5px;box-shadow:2px 2px #222;font-weight:700}.amount button:nth-child(1){background:#79cbd6}.amount button:nth-child(2){background:#168fe0;color:white}.amount button:nth-child(3){background:#f3ad27}.amount button:nth-child(4){background:#9c7ad9}
+.media{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.media button{background:#111;color:white}.pay{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pay button{background:#eee;font-size:12px}
+.check{display:flex;gap:7px;margin-top:12px;font-size:11px;line-height:1.4}.check input{width:auto}.bottom{display:flex;justify-content:space-between;align-items:end;margin-top:17px}.total{font-size:13px}.total b{font-size:21px}.send{background:#c99525;border:1px solid #222;padding:13px 15px;border-radius:4px;box-shadow:3px 3px #222;font-weight:700}.footer{text-align:center;color:#666;font-size:11px;margin-top:28px}
+@media(max-width:430px){.grid{grid-template-columns:repeat(2,1fr)}.pay{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<div class="wrap">
+<div class="profile"><img class="avatar" src="https://via.placeholder.com/105"><div class="name">Nama Kamu</div><div class="bio">MABAR BARENG</div></div>
+<div class="card"><div class="tab">Dukungan</div><div class="body">
+<label>Nominal: *</label><input id="amount" type="number" placeholder="Rp Ketik jumlah dukungan">
+<div class="grid amount"><button onclick="setA(7000)">7k</button><button onclick="setA(10000)">10k</button><button onclick="setA(25000)">25k</button><button onclick="setA(100000)">100k</button></div>
+<label>Dari: *</label><input placeholder="Nama kamu"><label>Email: *</label><input type="email" placeholder="email@contoh.com">
+<label>Pesan: *</label><textarea placeholder="Tulis pesan dukungan"></textarea>
+<label>Media:</label><div class="media"><button>YouTube</button><button>Tiktok</button><button>GIF</button></div>
+<div class="check"><input type="checkbox"><span>Saya berusia 17 tahun atau lebih</span></div>
+<div class="check"><input type="checkbox"><span>Saya memahami dan menyetujui bahwa dukungan ini diberikan secara sukarela dan tidak untuk aktivitas ilegal.</span></div>
+<label>Moda pembayaran:</label><div class="pay"><button>QRIS</button><button>GOPAY</button><button>OVO</button><button>DANA</button><button>Mandiri</button><button>BRI</button><button>BNI</button><button>Permata</button><button>BJB</button><button>CIMB</button></div>
+<div class="bottom"><div class="total">Jumlah Dukungan: <span id="small">Rp0</span><br><b>Total: <span id="big">Rp0</span></b></div><button class="send" onclick="send()">Kirim Dukungan</button></div>
+</div></div><div class="footer">Syarat dan Ketentuan • Kebijakan Privasi<br>Made with ♥</div>
+</div>
+<script>
+const a=document.getElementById('amount');function rp(n){return 'Rp'+Number(n||0).toLocaleString('id-ID')}
+function setA(n){a.value=n;upd()}function upd(){document.getElementById('small').textContent=rp(a.value);document.getElementById('big').textContent=rp(a.value)}
+a.oninput=upd;function send(){alert('Demo: sambungkan tombol ini ke payment gateway untuk pembayaran nyata.')}
+</script></body></html>
